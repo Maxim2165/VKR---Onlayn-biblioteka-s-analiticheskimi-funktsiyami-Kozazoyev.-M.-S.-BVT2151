@@ -1,0 +1,122 @@
+/* genres.css  */
+
+.genres-container {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    color: #252525;
+}
+
+.page-subtitle {
+    align-self: stretch;
+    font-size: 25px;
+    line-height: 1.4;
+    margin: 10px 0 10px 0;
+    text-align: justify;
+}
+
+.genre-card {
+    width: 97%;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    background-color: #fff;
+    padding: 24px 32px;
+    transition: box-shadow 0.25s ease;
+}
+
+
+.genre-card:hover {
+    box-shadow: 0px 0px 25px rgba(0, 0, 0, 0.35);
+}
+
+
+.genre-name {
+    font-size: 26px;
+    font-weight: 500;
+    margin: 0 0 8px 0;
+    color: #252525;
+}
+
+.genre-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.genre-link:hover .genre-name {
+    color: #0d6efd;
+    text-decoration: underline;
+}
+
+
+.genre-description {
+    font-size: 19px;
+    line-height: 1.5;
+    color: #252525;
+    opacity: 0.9;
+    margin: 0;
+    hyphens: auto;
+    word-wrap: break-word;
+}
+
+
+/* СТРАНИЦА КОНКРЕТНОГО ЖАНРА  */
+
+.genre-header {
+    align-self: stretch;
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.genre-header .genre-title {
+    font-size: clamp(50px, 10vw, 60px);
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 0;
+    color: #252525;
+}
+
+.books-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 320px));
+    gap: 24px 30px;
+    justify-content: start;
+    margin-top: 10px;
+}
+
+@media (min-width: 1400px) {
+    .books-grid {
+        grid-template-columns: repeat(4, minmax(280px, 320px));
+        justify-content: start;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1399px) {
+    .books-grid {
+        grid-template-columns: repeat(3, minmax(280px, 320px));
+    }
+}
+
+@media (min-width: 600px) and (max-width: 991px) {
+    .books-grid {
+        grid-template-columns: repeat(2, minmax(280px, 1fr));
+    }
+}
+
+@media (max-width: 599px) {
+    .books-grid {
+        grid-template-columns: minmax(280px, 360px);
+        justify-content: center;
+    }
+}
+
+.no-books {
+    font-size: 20px;
+    color: #777;
+    text-align: center;
+    margin: 60px 0;
+    opacity: 0.8;
+}

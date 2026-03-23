@@ -1,0 +1,63 @@
+/* Общий стиль для кнопок */
+.btn-new {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 230px;
+  height: 35px;
+  padding: 0 20px;
+  box-sizing: border-box;
+
+  border-radius: 10px;
+  font-size: 18px;
+  font-family: 'Source Serif 4', serif;
+  cursor: pointer;
+  text-decoration: none;
+
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-new:focus {
+  outline: 2px solid #0d6efd;
+}
+
+.btn-new-dark {
+  background-color: #252525;
+  color: #fff;
+}
+
+.btn-new-dark:hover {
+  background-color: #000;
+  color: #0d6efd !important;
+  text-decoration: underline !important;
+}
+
+.btn-new-outline:hover {
+  background-color: #252525;
+  color: #0d6efd !important;
+  text-decoration: underline !important;
+}
+
+.btn-new-outline {
+  background-color: #fff;
+  color: #252525;
+  border: 1px solid #252525;
+}
+
+.btn-new.btn-small {
+  min-width: 100px;
+  height: 35px;
+  padding: 0 20px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+
+/* Адаптив */
+@media (max-width: 768px) {
+  .btn-new {
+    width: 100%;
+    min-width: auto;
+  }
+}

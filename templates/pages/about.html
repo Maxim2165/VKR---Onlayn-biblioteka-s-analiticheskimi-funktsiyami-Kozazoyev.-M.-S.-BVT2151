@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}О проекте{% endblock %}
+
+
+{% block content %}
+
+  <div class="about-container">
+
+    <p class="about-subtitle">
+      Онлайн-библиотека - это тихое место, где книги русских классиков ждут своих читателей. Здесь собраны произведения, которые уже давно стали частью нашей культуры: от Пушкина и Гоголя до Достоевского и Чехова. Каждое ваше действие - просмотр, скачивание, добавление в избранное - помогает библиотеке лучше понимать вас.
+    </p>
+
+    <p class="about-second-title">
+    Онлайн-библиотека не только предоставляет доступ к произведениям, но и помогает читателю ориентироваться в мире литературы. Сервис собирает статистику активности, формирует рейтинги популярных книг и жанров, а также предлагает персональные рекомендации. В личном кабинете пользователь может просматривать свою читательскую статистику, историю скачиваний и избранные произведения.
+    </p>
+
+    <div class="about-features">
+      <div class="feature-card">
+        <span class="feature-icon">📖</span>
+        <p>Произведения русских классиков</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📚</span>
+        <p>Несколько форматов для скачивания</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🕰️</span>
+        <p>История вашего скачивания</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">❤️</span>
+        <p>Ваши избранные книги</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔥</span>
+        <p>Рейтинг книг и жанров</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">✨</span>
+        <p>Персональные рекомендации для вас</p>
+      </div>
+      <div class="feature-card feature-last-right">
+        <span class="feature-icon">🔍</span>
+        <p>Удобный поиск</p>
+      </div>
+    </div>
+
+
+
+    <div class="quotes-section">
+      <div class="quote-card">
+        <div class="quote-label">цитата</div>
+        <p class="quote-text">
+          «Человек - это тайна. Её надо разгадать, и если ты её разгадал, то не бойся ничего».
+        </p>
+        <div class="quote-author">Ф. М. Достоевский</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-label">цитата</div>
+        <p class="quote-text">
+          «Счастье - это когда тебя понимают, большое счастье - когда тебя любят, великое счастье - когда ты сам любишь».
+        </p>
+        <div class="quote-author">А. П. Чехов</div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-label">цитата</div>
+        <p class="quote-text">
+          ««Если ты хочешь быть счастливым, будь им.»
+        </p>
+        <div class="quote-author">Л. Н. Толстой</div>
+      </div>
+    </div>
+
+  </div>
+
+{% endblock %}

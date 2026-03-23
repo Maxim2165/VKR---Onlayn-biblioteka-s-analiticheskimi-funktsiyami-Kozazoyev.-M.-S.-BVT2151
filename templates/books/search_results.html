@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Поиск{% endblock %}
+{% load static %}
+{% block content %}
+
+  <div class="search-container">
+
+    <p class="search-subtitle">
+      Поиск это способ найти нужную книгу, жанр или автора среди множества текстов. Введите ключевое слово, и перед вами откроются страницы, имена и произведения, которые помогут продолжить чтение или сделать новое литературное открытие.
+    </p>
+
+        {% if authors or genres or books %}
+          <div class="search-summary">
+            🔎 Найдено:
+            {% if authors %} ✍️ Авторов: {{ authors|length }}{% endif %}
+            {% if genres %}{% if authors %} · {% endif %}🏷️ Жанров: {{ genres|length }}{% endif %}
+            {% if books %}{% if authors or genres %} · {% endif %}📚 Книг: {{ books|length }}{% endif %}
+          </div>
+        {% endif %}
+
+    <!-- ФОРМА ПОИСКА -->
+<div class="search-form-card">
+  <form method="get" action="{% url 'books:search' %}" class="search-form">
+    <div class="search-input-wrapper">
+      <input
+        type="search"
+        name="q"
+        class="search-input"
+        placeholder="Начните искать сейчас"
+        value="{{ query }}"
+        autofocus
+      >
+      <button type="submit" class="search-icon-btn">
+        <img src="{% static 'images/Search Icon.svg' %}" alt="Поиск" class="search-icon">
+      </button>
+    </div>
+  </form>
+</div>
+
+    <!-- РЕЗУЛЬТАТЫ ПОИСКА -->
+    {% if query %}
+      <div class="search-results">
+
+        {% if authors %}
+          <div class="search-section">
+            <h2 class="search-section-title">Авторы</h2>
+            <ul class="search-list">
+              {% for author in authors %}
+                <li>
+                  <a href="{% url 'books:author_detail' author.slug %}">
+                    {{ author.name }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        {% if genres %}
+          <div class="search-section">
+            <h2 class="search-section-title">Жанры</h2>
+            <ul class="search-list">
+              {% for genre in genres %}
+                <li>
+                  <a href="{% url 'books:genre_detail' genre.slug %}">
+                    {{ genre.name }}
+                  </a>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+
+        {% if books %}
+          <div class="search-section">
+            <h2 class="search-section-title">Книги</h2>
+            <div class="books-grid">
+              {% for book in books %}
+                {% include "books/includes/book_card.html" with book=book show_author=True show_stats=True show_views=False %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
+        {% if not authors and not genres and not books %}
+          <p class="search-no-results">Ничего не найдено по запросу «{{ query }}».</p>
+        {% endif %}
+
+      </div>
+    {% endif %}
+
+  </div>
+
+{% endblock %}

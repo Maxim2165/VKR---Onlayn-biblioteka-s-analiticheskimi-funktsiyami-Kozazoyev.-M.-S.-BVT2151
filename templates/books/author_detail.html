@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ author.name }}{% endblock %}
+
+{% block content %}
+
+  <div class="authors-container">
+
+    <div class="author-page">
+
+      <div class="author-info-container author-detail-photo-large">
+        <div class="author-detail-photo">
+          {% if author.photo %}
+            <img src="{{ author.photo.url }}" alt="{{ author.name }}">
+          {% else %}
+            <div style="width:100%;height:100%;background:#eee;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:18px;">
+              Нет фото
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="author-details">
+          <h1 class="author-title">{{ author.name }}</h1>
+
+          <div class="author-life-dates">
+            Годы жизни:
+            {% if author.birth_date %}{{ author.birth_date|date:"d.m.Y" }}{% else %}?{% endif %}
+            —
+            {% if author.death_date %}{{ author.death_date|date:"d.m.Y" }}{% else %}…{% endif %}
+          </div>
+
+          {% if author.bio %}
+           <div class="author-bio-text">{{ author.bio|linebreaks }}</div>
+          {% else %}
+            <div class="author-bio-text">
+              Биография автора пока отсутствует.
+            </div>
+          {% endif %}
+        </div>
+      </div>
+
+
+      <h2 class="books-section-title">Книги автора </h2>
+
+      {% if books %}
+        <div class="author-books-grid">
+          {% for book in books %}
+            {% include 'books/includes/book_card.html' with book=book show_author=False show_stats=True show_views=False %}
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="no-books">У этого автора пока нет книг в библиотеке.</p>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+{% endblock %}

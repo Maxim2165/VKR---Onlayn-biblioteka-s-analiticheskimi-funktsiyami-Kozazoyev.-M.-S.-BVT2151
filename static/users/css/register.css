@@ -1,0 +1,134 @@
+/* register.css Регистрация */
+
+.register-container {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.register-subtitle {
+    font-size: 25px;
+    line-height: 1.5;
+    text-align: justify;
+    margin: 20px 0 20px 0;
+    align-self: stretch;
+}
+
+.register-form-card {
+    align-self: stretch;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    background-color: #fff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.register-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.register-field label {
+    font-size: 18px;
+    font-weight: 500;
+    margin: 4px 0 0 0;
+    color: #252525;
+}
+
+.register-field input,
+.register-field select {
+    height: 44px;
+    padding: 0 16px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: inset 0px 0px 10px rgba(0, 0, 0, 0.25);
+    outline: none;
+}
+
+.register-field input:focus,
+.register-field select:focus {
+    box-shadow: inset 0px 0px 10px rgba(0, 0, 0, 0.25), 0px 0px 15px rgba(13, 110, 253, 0.25);
+}
+
+.register-actions {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+
+
+.register-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    color: #252525;
+    margin-top: 20px;
+}
+
+.register-checkbox input {
+    width: 16px;
+    height: 16px;
+    accent-color: #252525;
+}
+
+
+.register-checkbox-label {
+    font-size: 18px;
+    color: #252525;
+    align-self: flex-start;
+    cursor: pointer;
+}
+
+.register-checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    color: #252525;
+}
+
+.register-checkbox-wrapper input {
+    width: 16px;
+    height: 16px;
+    accent-color: #252525;
+}
+
+.register-link {
+    color: #252525;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.register-link:hover {
+    color: #0d6efd;
+}
+
+.register-errors {
+    color: #dc3545;
+    font-size: 16px;
+    margin: 0;
+    text-align: left;
+}
+
+/* Адаптив */
+@media (max-width: 992px) {
+    .register-container {
+        padding: 0 24px;
+    }
+
+    .register-subtitle {
+        font-size: clamp(18px, 4vw, 22px);
+    }
+}

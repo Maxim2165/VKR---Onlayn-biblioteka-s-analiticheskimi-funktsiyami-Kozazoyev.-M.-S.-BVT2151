@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+
+
+<div class="book-page">
+
+  <div class="book-main">
+
+    <h1 class="book-title">{{ book.title }}</h1>
+
+    <div class="book-review">
+
+      <!-- ОБЛОЖКА -->
+      {% if book.cover %}
+        <img src="{{ book.cover.url }}" alt="{{ book.title }}" class="book-image">
+      {% else %}
+        <div class="book-image placeholder">Нет обложки</div>
+      {% endif %}
+
+      <!-- БЛОК ИНФОРМАЦИИ -->
+      <div class="book-information">
+
+        <div class="author">
+          {% for author in book.authors.all %}
+            {% if author.photo %}
+              <img src="{{ author.photo.url }}" alt="{{ author.name }}" class="author-photo">
+            {% else %}
+              <div class="author-photo placeholder">—</div>
+            {% endif %}
+            <div class="author-info">
+              <a href="{% url 'books:author_detail' author.slug %}" class="author-name">
+                {{ author.name }}
+              </a>
+            </div>
+          {% empty %}
+            <p class="text-muted">Автор не указан</p>
+          {% endfor %}
+        </div>
+
+        <div class="bottom-information">
+          <div class="genre">
+            <div class="stat-label">Жанр</div>
+            <div class="stat-value">
+              {% for genre in book.genres.all %}
+                <a href="{% url 'books:genre_detail' genre.slug %}" > {{ genre.name }}</a>{% if not forloop.last %}, {% endif %}
+              {% empty %}
+                Не указан
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="genre">
+            <div class="stat-label">Скачано</div>
+            <div class="stat-value">{{ download_count }}</div>
+          </div>
+
+          <div class="genre">
+            <div class="stat-label">Просмотрено</div>
+            <div class="stat-value">{{ view_count }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-description-section">
+  <h2 class="book-description-title">Описание книги</h2>
+  <div class="book-description">
+    {{ book.description|linebreaksbr }}
+  </div>
+</div>
+
+    <!-- СКАЧИВАНИЕ И ИЗБРАННОЕ -->
+<div class="book-actions">
+  {% if user.is_authenticated %}
+
+    <div class="download-section">
+      <div class="download-title">Доступные форматы для скачивания</div>
+      <div class="download-buttons">
+        {% if book.file_pdf %}
+          <a href="{% url 'books:download' book.pk 'pdf' %}" class="btn-new btn-new-dark btn-small">PDF</a>
+        {% endif %}
+        {% if book.file_epub %}
+          <a href="{% url 'books:download' book.pk 'epub' %}" class="btn-new btn-new-dark btn-small">EPUB</a>
+        {% endif %}
+        {% if book.file_fb2 %}
+          <a href="{% url 'books:download' book.pk 'fb2' %}" class="btn-new btn-new-dark btn-small">FB2</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="book-favorite-section">
+      <form method="post" action="{% url 'books:favorite_toggle' book.pk %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if is_favorited %}
+          <button type="submit" class="btn-new btn-new-dark">Убрать из избранного</button>
+        {% else %}
+          <button type="submit" class="btn-new btn-new-dark">Добавить в избранное</button>
+        {% endif %}
+      </form>
+    </div>
+  {% else %}
+
+    <p class="login-text">
+      <a href="{% url 'users:login' %}?next={{ request.get_full_path|urlencode }}">Войдите</a> /
+      <a href="{% url 'users:register' %}?next={{ request.get_full_path|urlencode }}">Зарегистрируйтесь</a>,
+      чтобы скачать или добавить в избранное книгу.
+    </p>
+  {% endif %}
+</div>
+  </div>
+
+</div>
+
+{% endblock %}

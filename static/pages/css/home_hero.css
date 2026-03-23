@@ -1,0 +1,213 @@
+/* Главная */
+
+.home-hero-wrapper {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(3.5px);
+    -webkit-backdrop-filter: blur(3.5px);
+    margin-top: -20px;
+}
+
+.home-books-container {
+    width: min(1120px, 90vw);
+    max-width: 1120px;
+    left: min(160px, 10vw);
+    top: -24px;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: min(180px, 12vw);
+    flex-wrap: nowrap;
+}
+
+.home-books-column {
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+    height: 300%;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.home-book-img {
+    width: 200px;
+    height: 325px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.column-1 { animation: columnDownUp 60s infinite; }
+.column-2 { animation: columnDownUp 65s infinite; animation-delay: 6s; }
+.column-3 { animation: columnDownUp 70s infinite; animation-delay: 12s; }
+
+@keyframes columnDownUp {
+    0%   { transform: translateY(0); }
+    45%  { transform: translateY(calc(-100% + 100vh)); }
+    50%  { transform: translateY(calc(-100% + 100vh)); }
+    95%  { transform: translateY(0); }
+    100% { transform: translateY(0); }
+}
+
+.home-blur-overlay {
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    position: absolute;
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.home-text-block {
+    width: min(1185px, 90vw);
+    height: auto;
+    min-height: 240px;
+    left: min(-19px, 0);
+    top: 378px;
+    position: absolute;
+    background: white;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.25);
+    border-radius: 0 20px 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 1.5rem 2rem 1.5rem 40px;
+    box-sizing: border-box;
+}
+
+.home-hero-text {
+    text-align: left;
+    color: #252525;
+    font-family: ui-serif, Georgia, serif;
+    width: 100%;
+}
+
+.home-hero-title {
+    font-size: 70px;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 400;
+    line-height: 1.05;
+    display: block;
+    margin: 0;
+}
+
+.home-hero-subtitle {
+    font-size: 25px;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 400;
+    display: block;
+    margin-top: 8px;
+}
+
+.home-hero-text .btn-new {
+  width: 230px;
+  min-width: 230px;
+  height: 35px;
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+
+@media (max-width: 768px) {
+  .home-hero-text .btn-new {
+    width: 100%;
+  }
+}
+
+
+@media (min-width: 1601px) {
+    .home-books-container {
+        gap: 260px;
+        left: 160px;
+        width: 1120px;
+    }
+}
+
+@media (max-width: 1600px) and (min-width: 1101px) {
+    .home-books-container {
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 120px;
+        left: 5%;
+        width: 90%;
+        top: -10px;
+    }
+
+    .home-books-column {
+        flex: 1 1 45%;
+        max-width: 45%;
+        min-width: 300px;
+        align-items: center;
+    }
+
+    .home-text-block {
+        width: 85%;
+        left: 7.5%;
+        height: auto;
+        min-height: 240px;
+        padding: 1.5rem;
+        top: 35%;
+    }
+
+    .home-hero-text {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    .home-hero-title {
+        font-size: 70px;
+    }
+
+    .home-hero-subtitle {
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .home-books-container {
+        flex-direction: column;
+        gap: 80px;
+        left: 0;
+        width: 100%;
+        align-items: center;
+        justify-content: flex-start;
+        top: 10px;
+    }
+
+    .home-books-column {
+        width: 90%;
+        max-width: 300px;
+        align-items: center;
+    }
+
+    .home-text-block {
+        width: 90%;
+        left: 5%;
+        top: 25%;
+        height: auto;
+        padding: 2rem 1rem;
+    }
+
+    .home-hero-text {
+        text-align: center;
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .home-hero-title{
+        font-size: 50px;
+    }
+
+    .home-hero-subtitle {
+        font-size: 20px;
+    }
+
+    .home-blur-overlay {
+        height: 100%;
+        top: 0;
+    }
+}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ genre.name }}{% endblock %}
+
+{% block content %}
+
+  <div class="genres-container">
+
+    <div class="genre-header">
+      <h1 class="genre-title">{{ genre.name }}</h1>
+    </div>
+
+    {% if books %}
+      <div class="books-grid">
+        {% for book in books %}
+          {% include 'books/includes/book_card.html' with book=book show_author=True show_stats=True show_views=False %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="no-books">В этом жанре пока нет книг.</p>
+    {% endif %}
+
+  </div>
+
+{% endblock %}

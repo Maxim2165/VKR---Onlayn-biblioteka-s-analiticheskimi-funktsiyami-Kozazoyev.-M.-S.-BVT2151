@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+
+<div class="home-hero-wrapper">
+    <!-- КНИГИ -->
+    <div class="home-books-container">
+        <div class="home-books-column column-1">
+            {% for book in background_books|slice:":5" %}
+                <img class="home-book-img" src="{{ book.cover.url }}" alt="{{ book.title|default:'Обложка книги' }}">
+            {% endfor %}
+        </div>
+        <div class="home-books-column column-2">
+            {% for book in background_books|slice:"5:10" %}
+                <img class="home-book-img" src="{{ book.cover.url }}" alt="{{ book.title|default:'Обложка книги' }}">
+            {% endfor %}
+        </div>
+        <div class="home-books-column column-3">
+            {% for book in background_books|slice:"10:15" %}
+                <img class="home-book-img" src="{{ book.cover.url }}" alt="{{ book.title|default:'Обложка книги' }}">
+            {% endfor %}
+        </div>
+    </div>
+
+
+    <div class="home-blur-overlay"></div>
+
+    <div class="home-text-block">
+        <div class="home-hero-text">
+            <span class="home-hero-title">Место, где живут истории.</span>
+            <span class="home-hero-subtitle">связь поколений в одном пространстве</span>
+            <a href="{% url 'books:catalog' %}" class="btn-new btn-new-dark mt-3">
+    Перейти в каталог
+</a>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'pages/js/home_hero.js' %}"></script>
+
+{% endblock %}

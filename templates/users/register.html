@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+
+  <div class="register-container">
+
+    <p class="register-subtitle">
+      Зарегистрировав читательскую карточку, вы получите полный доступ к библиотечным услугам. Заполните необходимые данные, чтобы оформить читательскую карточку.
+    </p>
+
+<div class="register-form-card">
+  <form method="post" novalidate id="register-form">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="register-errors">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <div class="register-field">
+      <label for="id_first_name">Имя читателя:</label>
+      {{ form.first_name }}
+      {% if form.first_name.errors %}
+        <div class="register-errors">{{ form.first_name.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="register-field">
+      <label for="id_username">Персональный аутентификатор:</label>
+      {{ form.username }}
+      {% if form.username.errors %}
+        <div class="register-errors">{{ form.username.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="register-field">
+      <label for="id_email">Электронная почта:</label>
+      {{ form.email }}
+      {% if form.email.errors %}
+        <div class="register-errors">{{ form.email.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="register-field">
+      <label for="id_password1">Пароль:</label>
+      {{ form.password1 }}
+      {% if form.password1.errors %}
+        <div class="register-errors">{{ form.password1.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="register-field">
+      <label for="id_password2">Подтверждение пароля:</label>
+      {{ form.password2 }}
+      {% if form.password2.errors %}
+        <div class="register-errors">{{ form.password2.errors }}</div>
+      {% endif %}
+    </div>
+
+    <div class="register-checkbox">
+      {{ form.accept_terms }}
+      <label for="{{ form.accept_terms.id_for_label }}" class="register-checkbox-label">
+        Я принимаю <a href="{% url 'pages:terms' %}" class="register-link">Пользовательское соглашение</a>
+      </label>
+      {% if form.accept_terms.errors %}
+        <div class="register-errors">{{ form.accept_terms.errors }}</div>
+      {% endif %}
+    </div>
+  </form>
+</div>
+
+<div class="register-actions">
+  <button type="submit" form="register-form" class="btn-new btn-new-dark">
+    Зарегистрироваться
+  </button>
+</div>
+
+  </div>
+
+{% endblock %}

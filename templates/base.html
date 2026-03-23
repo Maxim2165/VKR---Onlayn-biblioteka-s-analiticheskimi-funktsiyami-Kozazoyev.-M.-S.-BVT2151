@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Online Library{% endblock %}</title>
+
+  {% load static %}
+
+  <!-- ГЛОБАЛЬНЫЕ СТИЛИ -->
+  <link rel="stylesheet" href="{% static 'css_global/global.css' %}">
+  <link rel="stylesheet" href="{% static 'css_global/top_bar.css' %}">
+  <link rel="stylesheet" href="{% static 'css_global/buttons.css' %}">
+
+  <!-- СТРАНИЧНЫЕ СТИЛИ -->
+  <link rel="stylesheet" href="{% static 'books/css/book_card.css' %}">
+  <link rel="stylesheet" href="{% static 'books/css/authors.css' %}">
+  <link rel="stylesheet" href="{% static 'books/css/catalog.css' %}">
+  <link rel="stylesheet" href="{% static 'analytics/css/dashboard.css' %}">
+  <link rel="stylesheet" href="{% static 'analytics/css/profile_analytics.css' %}">
+  <link rel="stylesheet" href="{% static 'pages/css/home_hero.css' %}">
+  <link rel="stylesheet" href="{% static 'books/css/detail.css' %}">
+  <link rel="stylesheet" href="{% static 'books/css/genres.css' %}">
+  <link rel="stylesheet" href="{% static 'books/css/search.css' %}">
+  <link rel="stylesheet" href="{% static 'users/css/login.css' %}">
+  <link rel="stylesheet" href="{% static 'users/css/register.css' %}">
+  <link rel="stylesheet" href="{% static 'users/css/profile_new.css' %}">
+  <link rel="stylesheet" href="{% static 'pages/css/about.css' %}">
+  <link rel="stylesheet" href="{% static 'users/css/profile_edit.css' %}">
+  <link rel="stylesheet" href="{% static 'pages/css/terms.css' %}">
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+{% include "includes/top_bar.html" %}
+
+{% if messages %}
+  <div class="messages-container">
+    {% for message in messages %}
+      <div class="message {{ message.tags }}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<div class="site-wrapper">
+  {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

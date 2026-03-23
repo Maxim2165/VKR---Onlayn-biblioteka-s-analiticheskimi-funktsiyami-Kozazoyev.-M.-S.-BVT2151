@@ -1,0 +1,198 @@
+/* Детальная информация о книге */
+.book-page {
+  margin: 0 auto 60px;
+  box-sizing: border-box;
+}
+
+.book-main {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.book-title {
+  font-size: 50px;
+  font-weight: 500;
+  margin: 0 0 5px;
+  line-height: 1.1;
+  color: #252525;
+}
+
+.book-description-title {
+  font-size: 26px;
+  font-weight: 600;
+  margin: 10px 0 10px 0;
+  line-height: 1.2;
+}
+
+.book-description {
+  font-size: 22px;
+  line-height: 1.5;
+  text-align: justify;
+  margin: 0;
+}
+
+.book-review {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.book-image {
+  width: 200px;
+  height: 305px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.25);
+}
+
+.book-image.placeholder {
+  height: 340px;
+  background: #f8f8f8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: rgba(37, 37, 37, 0.6);
+  border-radius: 10px;
+  border: 1px solid #252525;
+}
+
+.book-information {
+  flex: 1;
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  background: #fff;
+  padding: 0px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  background: #fff;
+  padding: 20px;
+}
+
+
+.author-photo {
+  width: 90px;
+  height: 120px;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.1);
+}
+
+.author-name {
+  font-size: 25px;
+  font-weight: 500;
+  color: #252525;
+  text-decoration: none;
+}
+
+.author-name:hover {
+  color: #0d6efd;
+  text-decoration: underline;
+}
+
+.bottom-information {
+  display: flex;
+  gap: 10px;
+}
+
+.genre {
+  flex: 1;
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.25);
+  border-radius: 10px;
+  background: #fff;
+  padding: 20px;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 18px;
+  font-weight: 500;
+  color: #252525;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 24px;
+  color: #252525;
+  text-decoration: none;
+}
+
+.stat-value a {
+  color: #252525;
+  text-decoration: none;
+}
+
+.stat-value a:hover {
+  color: #0d6efd;
+  text-decoration: underline;
+}
+
+
+.download-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.login-text {
+  font-size: 18px;
+  color: #252525;
+}
+
+
+/* Адаптив */
+@media (max-width: 992px) {
+  .book-review {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .book-image {
+    width: 100%;
+    max-height: 400px;
+  }
+
+  .bottom-information {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .download-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+.download-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.login-text {
+  font-size: 18px;
+  color: #252525;
+}
+
+.login-text a {
+  color: #0d6efd;
+  text-decoration: underline;
+}
+
+.login-text a:hover {
+  color: #000;
+}
+
+.book-favorite-section {
+  margin-top: 20px;
+}

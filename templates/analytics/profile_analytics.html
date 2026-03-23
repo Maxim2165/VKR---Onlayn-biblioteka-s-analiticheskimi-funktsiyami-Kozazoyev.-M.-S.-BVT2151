@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Мой обзор{% endblock %}
+
+{% block content %}
+
+<div class="profile-analytics-page">
+
+  <div class="profile-analytics-subtitle">
+    Со временем у каждого читателя появляются свои литературные предпочтения. Здесь представлены сведения о вашей читательской активности, любимых авторах и жанрах, а также рекомендации на основе ваших предпочтений.
+  </div>
+
+  <div class="profile-analytics-kpi-container">
+    <h2 class="profile-analytics-section-title">Моя активность</h2>
+    <div class="profile-analytics-kpi-grid">
+      <div class="profile-analytics-kpi-card">
+        <div class="profile-analytics-kpi-label">Скачано книг</div>
+        <div class="profile-analytics-kpi-value">{{ total_downloads|default:"0" }}</div>
+      </div>
+      <div class="profile-analytics-kpi-card">
+        <div class="profile-analytics-kpi-label">В избранном</div>
+        <div class="profile-analytics-kpi-value">{{ favorites_count|default:"0" }}</div>
+      </div>
+      <div class="profile-analytics-kpi-card">
+        <div class="profile-analytics-kpi-label">Дней активности</div>
+        <div class="profile-analytics-kpi-value">{{ active_days|default:"0" }}</div>
+      </div>
+    </div>
+  </div>
+
+  {% if favorite_author %}
+  <div class="profile-analytics-fav-author">
+    <h2 class="profile-analytics-section-title">Ваш любимый автор</h2>
+    <div class="value">
+      <a href="{% url 'books:author_detail' favorite_author.book__authors__slug|default:'' %}">
+  {{ favorite_author.book__authors__name|default:"—" }}
+</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="profile-analytics-kpi-container">
+    <h2 class="profile-analytics-section-title">Любимые форматы книг</h2>
+    <div class="profile-analytics-kpi-grid">
+      <div class="profile-analytics-kpi-card">
+        <div class="profile-analytics-kpi-label">PDF</div>
+        <div class="profile-analytics-kpi-value">{{ formats_map.pdf|default:"0" }}</div>
+      </div>
+      <div class="profile-analytics-kpi-card">
+        <div class="profile-analytics-kpi-label">EPUB</div>
+        <div class="profile-analytics-kpi-value">{{ formats_map.epub|default:"0" }}</div>
+      </div>
+      <div class="profile-analytics-kpi-card">
+        <div class="profile-analytics-kpi-label">FB2</div>
+        <div class="profile-analytics-kpi-value">{{ formats_map.fb2|default:"0" }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-analytics-recommendations">
+    <h2>Книги на основе ваших предпочтений</h2>
+    <div class="profile-analytics-recommendations-grid">
+      {% for book in recommended_books %}
+        {% include 'books/includes/book_card.html' with book=book show_author=True show_stats=True show_views=True %}
+      {% empty %}
+        <p style="grid-column: 1 / -1; text-align: center; color: #777; font-size: 1.2rem; padding: 40px 0;">
+          Пока нет рекомендаций. Скачивайте больше книг - они появятся!
+        </p>
+      {% endfor %}
+    </div>
+  </div>
+
+{% if favorite_genres %}
+<div class="top-section">
+  <div class="top-title">Ваши жанровые предпочтения</div>
+
+  <table class="user-analytics-table">
+    <thead>
+      <tr>
+        <th class="number">#</th>
+        <th>Жанр</th>
+        <th>Просмотрено</th>
+        <th>Скачано</th>
+        <th>В избранном</th>
+        <th>Рейтинг</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for g in favorite_genres %}
+      <tr>
+        <td class="number">{{ forloop.counter }}</td>
+        <td>
+          <a href="{% url 'books:genre_detail' g.slug %}" >
+            {{ g.name }}
+          </a>
+        </td>
+        <td>{{ g.views }}</td>
+        <td>{{ g.downloads }}</td>
+        <td>{{ g.favorites }}</td>
+        <td>{{ g.cnt}}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="chart-wrapper">
+    <canvas id="genresChart"></canvas>
+  </div>
+</div>
+{% else %}
+<p style="text-align: center; color: #777; font-size: 1.1rem;">
+  Пока нет данных по любимым жанрам. Скачивайте и добавляйте в избранное!
+</p>
+{% endif %}
+
+</div>
+
+
+
+
+<script>
+{% if favorite_genres %}
+const genresCtx = document.getElementById('genresChart');
+
+if (genresCtx) {
+
+new Chart(genresCtx, {
+  type: 'bar',
+  data: {
+    labels: [{% for g in favorite_genres %}"{{ g.name }}",{% endfor %}],
+    datasets: [{
+      label: 'Рейтинг жанров',
+      data: [{% for g in favorite_genres %}{{ g.cnt|stringformat:"f" }},{% endfor %}],
+      backgroundColor: [
+        '#0d6efd',
+        '#198754',
+        '#ffc107',
+        '#dc3545',
+        '#6f42c1'
+      ]
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false }
+    },
+    scales: {
+      x: { beginAtZero: true }
+    }
+  }
+});
+
+}
+{% endif %}
+</script>
+
+{% endblock %}

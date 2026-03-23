@@ -1,0 +1,216 @@
+/* dashboard.css - Обзор */
+
+.dashboard-container {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.page-subtitle {
+    align-self: stretch;
+    font-size: 25px;
+    line-height: 1.5;
+    text-align: justify;
+    margin: 20px 0 40px 0;
+}
+
+.kpi-grid {
+    width: 100%;
+    max-width: 1600px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+    gap: 30px;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.kpi-card {
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    background-color: #fff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.kpi-label {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.kpi-value {
+    font-size: 60px;
+    font-weight: 500;
+    text-align: right;
+    align-self: flex-end;
+}
+
+
+.special-books {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+}
+
+
+.book-special-card {
+    flex: 0 1 540px;
+    max-width: 540px;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    background-color: #fff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+.book-special-title {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.book-special-content {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.book-special-photo {
+    height: auto;
+    max-height: 237px;
+    object-fit: contain;
+}
+
+
+.book-special-info {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.book-special-book-title {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.book-special-author a{
+    font-size: 17px;
+    color: rgba(37, 37, 37, 0.6);
+    opacity: 0.9;
+}
+
+
+.book-special-stats {
+    font-size: 16px;
+    color: rgba(37, 37, 37, 0.6);
+}
+
+.book-special-button {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+.top-section {
+    width: 100%;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.25);
+    border-radius: 10px;
+    background-color: #fff;
+    padding: 20px;
+}
+
+.top-title {
+    font-size: 25px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.site-analytics-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.site-analytics-table th,
+.site-analytics-table td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.site-analytics-table th {
+    background: #f8f8f8;
+    font-weight: 500;
+}
+
+.site-analytics-table th,
+.site-analytics-table td {
+    text-align: left;
+}
+
+
+.site-analytics-table th:nth-child(2),
+.site-analytics-table td:nth-child(2) {
+    text-align: left;
+    font-weight: 600;
+}
+
+.site-analytics-table th:nth-child(1),
+.site-analytics-table th:nth-child(3),
+.site-analytics-table th:nth-child(4),
+.site-analytics-table th:nth-child(5),
+.site-analytics-table th:nth-child(6),
+.site-analytics-table th:nth-child(7),
+.site-analytics-table td:nth-child(1),
+.site-analytics-table td:nth-child(3),
+.site-analytics-table td:nth-child(4),
+.site-analytics-table td:nth-child(5),
+.site-analytics-table td:nth-child(6),
+.site-analytics-table td:nth-child(7) {
+    text-align: center;
+    font-weight: 600;
+}
+
+.site-analytics-table a {
+    color: #252525;
+    text-decoration: none;
+}
+
+.site-analytics-table a:hover {
+    color: #0d6efd;
+    text-decoration: underline;
+}
+
+
+.chart-wrapper {
+    margin-top: 20px;
+}
+
+/* Адаптив */
+@media (max-width: 1200px) {
+    .dashboard-container {
+        padding: 0 24px;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .special-books {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

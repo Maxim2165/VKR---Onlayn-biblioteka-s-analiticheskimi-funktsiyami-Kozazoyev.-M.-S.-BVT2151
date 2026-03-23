@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Обзор сайта{% endblock %}
+
+{% block content %}
+
+  <div class="dashboard-container">
+
+    <p class="page-subtitle">
+      Библиотека живёт благодаря своим читателям. На этой странице можно увидеть, какие книги и жанры привлекают наибольшее внимание, какие произведения становятся особенно популярными и как формируется читательский интерес.
+    </p>
+
+    <!-- KPI -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Всего книг</div>
+        <div class="kpi-value">{{ total_books }}</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Всего авторов</div>
+        <div class="kpi-value">{{ total_authors }}</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Просмотрено</div>
+        <div class="kpi-value">{{ total_views|floatformat:0 }}</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Скачано книг</div>
+        <div class="kpi-value">{{ total_downloads }}</div>
+      </div>
+    </div>
+
+    <!-- Книга недели и Книга читателей -->
+    <div class="special-books">
+      <div class="book-special-card">
+        <div class="book-special-title">Книга недели</div>
+        {% if book_of_week %}
+          <div class="book-special-content">
+            {% if book_of_week.cover %}
+  <img class="book-special-photo" src="{{ book_of_week.cover.url }}" alt="{{ book_of_week.title }}">
+{% else %}
+  <img class="book-special-photo" src="{% static 'images/default-book-cover.png' %}" alt="Нет обложки">
+{% endif %}
+            <div class="book-special-info">
+  <div class="book-special-book-title">{{ book_of_week.title }}</div>
+
+  <div class="book-special-author">
+    {% for a in book_of_week.authors.all %}
+      <a href="{% url 'books:author_detail' a.slug %}" class="author-link">
+        {{ a.name }}
+      </a>{% if not forloop.last %}, {% endif %}
+    {% endfor %}
+  </div>
+  <div class="book-special-stats">
+    За 7 дней - Просмотрели: {{ book_of_week.weekly_views }} | Скачали: {{ book_of_week.weekly_downloads }}
+  </div>
+  <div class="book-special-button">
+    <a href="{% url 'books:detail' book_of_week.slug %}" class="btn-new btn-new-dark">
+      Узнать о книге
+    </a>
+  </div>
+</div>
+          </div>
+        {% else %}
+          <p>На этой неделе нет книги недели.</p>
+        {% endif %}
+      </div>
+
+      <div class="book-special-card">
+  <div class="book-special-title">Книга признанная читателями</div>
+  {% if readers_choice %}
+    <div class="book-special-content">
+      {% if book_of_week.cover %}
+      <img class="book-special-photo" src="{{ readers_choice.cover.url }}" alt="{{ readers_choice.title }}">
+      {% else %}
+  <img class="book-special-photo" src="{% static 'images/default-book-cover.png' %}" alt="Нет обложки">
+{% endif %}
+      <div class="book-special-info">
+        <div class="book-special-book-title">{{ readers_choice.title }}</div>
+
+        <div class="book-special-author">
+          {% for a in readers_choice.authors.all %}
+            <a href="{% url 'books:author_detail' a.slug %}" class="author-link">
+              {{ a.name }}
+            </a>{% if not forloop.last %}, {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="book-special-stats">
+          В избранном: {{ readers_choice.total_favorites }}
+        </div>
+
+        <div class="book-special-button">
+          <a href="{% url 'books:detail' readers_choice.slug %}" class="btn-new btn-new-dark">
+            Узнать о книге
+          </a>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <p>Пока нет книги, признанной читателями.</p>
+  {% endif %}
+</div>
+    </div>
+
+    <!-- ТОП-5 книг -->
+    <div class="top-section">
+      <div class="top-title">Рейтинг популярности книг</div>
+
+      <table class="site-analytics-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Книга</th>
+            <th>Просмотрено</th>
+            <th>Скачано</th>
+            <th>В избранном</th>
+            <th>Рейтинг</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for book in top_books %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td><a href="{% url 'books:detail' book.slug %}">{{ book.title }}</a></td>
+              <td>{{ book.total_views }}</td>
+              <td>{{ book.total_downloads }}</td>
+              <td>{{ book.total_favorites }}</td>
+              <td>{{ book.score|floatformat:2 }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="chart-wrapper">
+        <canvas id="booksChart"></canvas>
+      </div>
+    </div>
+
+    <!-- ТОП-5 жанров -->
+    <div class="top-section">
+      <div class="top-title">Рейтинг популярности жанров</div>
+
+      <table class="site-analytics-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Жанр</th>
+            <th>Книг</th>
+            <th>Просмотрено</th>
+            <th>Скачано</th>
+            <th>В избранном</th>
+            <th>Рейтинг</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for genre in top_genres %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td><a href="{% url 'books:genre_detail' genre.slug %}">{{ genre.name }}</a></td>
+              <td>{{ genre.books_count }}</td>
+              <td>{{ genre.total_views }}</td>
+              <td>{{ genre.total_downloads }}</td>
+              <td>{{ genre.total_favorites }}</td>
+              <td>{{ genre.genre_score|floatformat:2 }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="chart-wrapper">
+        <canvas id="genresChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+
+
+<script>
+
+// График жанров
+const genresCanvas = document.getElementById('genresChart');
+if (genresCanvas) {
+  new Chart(genresCanvas, {
+    type: 'doughnut',
+    data: {
+      labels: [{% for g in top_genres %}"{{ g.name }}",{% endfor %}],
+      datasets: [
+        {
+          label: 'Рейтинг жанров',
+          data: [{% for g in top_genres %}{{ g.genre_score|stringformat:"f" }},{% endfor %}],
+          backgroundColor: [
+            '#36A2EB',
+            '#4BC0C0',
+            '#FFCE56',
+            '#FF9F40',
+            '#9966FF'
+          ]
+        },
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+}
+
+
+// График книг
+const booksCanvas = document.getElementById('booksChart');
+if (booksCanvas) {
+  new Chart(booksCanvas, {
+    type: 'bar',
+    data: {
+      labels: [{% for b in top_books %}"{{ b.title|truncatewords:3 }}",{% endfor %}],
+      datasets: [
+        {
+          label: 'Рейтинг популярности',
+          data: [{% for b in top_books %}{{ b.score|stringformat:"f" }},{% endfor %}],
+          backgroundColor: [
+            '#36A2EB',
+            '#4BC0C0',
+            '#FFCE56',
+            '#FF9F40',
+            '#9966FF'
+          ]
+        },
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { grid: { display: false } },
+        y: {
+          beginAtZero: true,
+          max: 10
+        }
+      },
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+}
+
+</script>
+{% endblock %}

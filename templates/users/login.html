@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Читательская карточка{% endblock %}
+
+{% block content %}
+
+  <div class="login-container">
+
+    <p class="login-subtitle">
+      Читательская карточка - это ваш личный пропуск в мир книг и текстов. Здесь начинается путь читателя, где можно увидеть сохранённые произведения, историю чтения и пространство для собственных открытий.
+    </p>
+
+    <!-- ФОРМА ВХОДА -->
+    <div class="login-form-card">
+      <form method="post" novalidate id="login-form">
+        {% csrf_token %}
+
+        {% if next %}
+          <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        {% if form.non_field_errors %}
+          <div class="login-errors">
+            {{ form.non_field_errors }}
+          </div>
+        {% endif %}
+
+        <div class="login-field">
+          <label for="id_username">Персональный аутентификатор:</label>
+          {{ form.username }}
+          {% if form.username.errors %}
+            <div class="login-errors">{{ form.username.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="login-field">
+          <label for="id_password">Персональный ключ:</label>
+          {{ form.password }}
+          {% if form.password.errors %}
+            <div class="login-errors">{{ form.password.errors }}</div>
+          {% endif %}
+        </div>
+      </form>
+    </div>
+
+    <div class="login-actions">
+      <button type="submit" form="login-form" class="btn-new btn-new-dark">
+        Войти в библиотеку
+      </button>
+
+      <a href="{% url 'users:register' %}" class="login-register-link">
+        Нет читательской карточки?
+      </a>
+    </div>
+
+  </div>
+
+{% endblock %}
